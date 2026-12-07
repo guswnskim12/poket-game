@@ -143,6 +143,82 @@ input[type=range]{width:80px;accent-color:var(--gold);cursor:pointer}
 @media(max-width:700px){
  .title-grid{grid-template-columns:1fr}
 }
+
+
+/* ================= 작은 화면 잘림 방지 ================= */
+html,body{width:100%;height:100%;}
+#gameScreen{height:100vh;height:100dvh;min-height:0;padding-bottom:env(safe-area-inset-bottom);}
+main{min-height:0;overflow:hidden;}
+.game-layout{min-width:0;min-height:0;}
+.left-col{min-width:0;}
+.table{min-height:0;}
+
+/* 휴대폰 가로 화면: 테이블과 조작부를 화면 높이에 맞춰 압축 */
+@media (orientation:landscape) and (max-height:700px){
+  header{padding:3px 8px;min-height:30px;}
+  header h1{font-size:13px;}
+  .header-left{gap:5px;}
+  .pill{font-size:9px;padding:1px 6px;}
+  .btn-sm{padding:3px 7px;font-size:10px;}
+  main{padding:3px 6px;}
+  .game-layout{grid-template-columns:minmax(0,1fr) minmax(145px,22vw);gap:5px;}
+  .left-col{gap:4px;}
+  .table{padding:4px;border-width:3px;border-radius:25% / 18%;}
+  .table:before{inset:5px;}
+  .opponents-row{gap:4px;}
+  .seat{padding:2px 5px;gap:4px;}
+  .seat.cpu{min-width:76px;gap:1px;}
+  .seat.player{min-width:110px;gap:1px;}
+  .avatar{width:18px;height:18px;font-size:8px;}
+  .seatname,.stack{font-size:9px;}
+  .status{font-size:8px;min-height:9px;}
+  .cards{min-height:34px;gap:3px;}
+  .seat.cpu .cards{min-height:27px;}
+  .card{width:28px;height:40px;padding:2px;border-radius:4px;}
+  .card .rank,.card .suit{font-size:10px;}
+  .seat.cpu .card{width:22px;height:31px;}
+  .seat.cpu .card .rank{font-size:9px;}
+  .seat.cpu .card .suit{font-size:10px;}
+  .center{margin:0;}
+  .pot{font-size:9px;padding:1px 7px;margin-bottom:0;}
+  .pot strong{font-size:12px;}
+  .chip-pile{height:8px;margin-bottom:1px;}
+  .board{gap:3px;min-height:40px;}
+  .phase{font-size:8px;margin-top:0;}
+  .controls{padding:3px 5px;border-radius:7px;}
+  .control-row{gap:3px;}
+  #prompt{font-size:9px;}
+  .log{font-size:8px;}
+  .actions{gap:3px;}
+  .actions button{padding:4px 6px;font-size:9px;}
+  .raisebox{padding:2px 4px;font-size:9px;gap:3px;}
+  input[type=range]{width:55px;}
+  .rank-guide{padding:5px 6px;border-radius:8px;}
+  .rank-head{margin-bottom:2px;}
+  .rank-guide h2{font-size:11px;}
+  .rank-guide p{font-size:8px;}
+  .current-hand{padding:2px 5px;margin-bottom:3px;}
+  .current-hand-label{font-size:8px;}
+  .current-hand-name{font-size:10px;}
+  .rank-guide ol{gap:1px;}
+  .rank-guide li{padding:1px 4px;border-radius:4px;}
+  .rank-num{min-width:12px;height:12px;font-size:8px;}
+  .rank-guide li b{font-size:9px;}
+  .rank-guide li.current:after{font-size:7px;right:3px;padding:1px 3px;}
+}
+
+/* 아주 낮은 화면에서는 버튼 줄바꿈을 허용하고 테이블을 우선 확보 */
+@media (orientation:landscape) and (max-height:430px){
+  .game-layout{grid-template-columns:minmax(0,1fr) minmax(125px,20vw);}
+  .controls .control-row{align-items:center;}
+  .prompt-wrap{max-width:26%;}
+  .actions button{padding:3px 5px;font-size:8px;}
+  .raisebox input[type=range]{width:42px;}
+  .table{padding:2px;}
+  .board{min-height:34px;}
+  .seat.player .cards{min-height:28px;}
+}
+
 </style>
 </head>
 <body>
